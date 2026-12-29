@@ -23,6 +23,11 @@ jobs:
       - name: Extract Android project
         run: unzip -o zekr_float_android_project.zip -d .
 
+      - name: Fix JVM Target Compatibility
+        run: |
+          echo 'allprojects { tasks.withType(org.jetbrains.kotlin.gradle.tasks.KotlinCompile).configureEach { kotlinOptions { jvmTarget = "1.8" } } }' >> zekr_float/build.gradle || true
+          echo 'allprojects { tasks.withType(org.jetbrains.kotlin.gradle.tasks.KotlinCompile).configureEach { kotlinOptions { jvmTarget = "1.8" } } }' >> zekr_float/build.gradle.kts || true
+
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
